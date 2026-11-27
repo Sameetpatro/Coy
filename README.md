@@ -1,5 +1,7 @@
 # coy.
 
+**Live Demo:** https://coy-j6k7.onrender.com
+
 Mobile-first Tinder-style dating & matching app built with **React**, **Express**, and **SQLite** — featuring an **iOS Liquid Glass + Coy pastel pop** UI, interactive press-and-hold node previews, laptop drag-to-envelope/trash physics, side-by-side **Explore** cards (Moments + Pin Location), and synthesized Web Audio sound effects.
 
 > **Core Privacy Promise:** Coy **never** reveals who has liked the user unless it is a mutual match. `liked_current_user` is stored strictly server-side in SQLite and never exposed in `GET /feed`.
