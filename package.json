@@ -1,0 +1,14 @@
+{
+  "name": "coy-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coy — iOS Liquid Glass Swipe & Match App (React + Express + Neon PostgreSQL)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "npx --yes concurrently -n api,web -c magenta,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "seed": "npm --prefix backend run seed",
+    "build": "npm --prefix frontend run build"
+  }
+}
