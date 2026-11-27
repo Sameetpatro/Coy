@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import coyRoutes from './routes/coyRoutes.js';
@@ -42,6 +43,26 @@ app.get('/health', (_req, res) => {
 app.use('/', coyRoutes);
 app.use('/api', coyRoutes);
 
+// All-in-one production mode: serve the built React SPA from frontend/dist
+const frontendDistPath = path.resolve(__dirname, '../../frontend/dist');
+if (fs.existsSync(frontendDistPath)) {
+  app.use(express.static(frontendDistPath));
+
+  app.get('*', (req, res, next) => {
+    if (
+      req.path.startsWith('/api') ||
+      req.path === '/feed' ||
+      req.path === '/swipe' ||
+      req.path === '/matches' ||
+      req.path === '/health' ||
+      req.path.startsWith('/demo')
+    ) {
+      return next();
+    }
+    res.sendFile(path.join(frontendDistPath, 'index.html'));
+  });
+}
+
 app.use((err, _req, res, _next) => {
   console.error('[coy-backend] Error:', err);
   res.status(500).json({
@@ -59,8 +80,8 @@ function bootstrap() {
     console.log(`[coy-backend] SQLite ready (${seedResult.count} profiles loaded from ${DB_PATH}).`);
   }
 
-  app.listen(PORT, () => {
-    console.log(`[coy-backend] Listening on http://localhost:${PORT}`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`[coy-backend] Listening on http://0.0.0.0:${PORT}`);
   });
 }
 

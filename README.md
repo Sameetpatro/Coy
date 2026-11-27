@@ -53,6 +53,25 @@ Tap **Explore** to animate two equal-sized cards outward from behind the profile
 
 ---
 
+## All-in-One Deployment (Single URL for Frontend + Backend + SQLite)
+
+In production, [backend/src/server.js](backend/src/server.js) automatically serves the built React app from `frontend/dist` alongside the API routes — so you can deploy everything as **one single service** with zero `VITE_API_URL` or CORS setup.
+
+### Option A: Render (1-Click Blueprint via `render.yaml`)
+1. Push this repo to GitHub.
+2. In **Render**, click **New + -> Blueprint** (or **Web Service**) and connect the repo.
+3. Render reads [`render.yaml`](render.yaml) automatically:
+   - **Build Command:** `npm run build:all`
+   - **Start Command:** `npm start`
+   - **Health Check:** `/health`
+4. Open your `.onrender.com` URL — all 32 profiles auto-seed on startup!
+
+### Option B: Railway or Fly.io (with `Dockerfile` or Nixpacks)
+- Deploy directly from GitHub using the included [`Dockerfile`](Dockerfile) (or Build: `npm run build:all`, Start: `npm start`).
+- *(Optional)* Mount a persistent volume at `/app/backend/data` so swipes/matches persist across restarts/redeploys as well.
+
+---
+
 ## API Endpoints
 - `GET /feed` — Returns unswiped profiles (strictly omits `liked_current_user`)
 - `POST /swipe` — Accepts `{ profileId, direction: "like" | "pass" }`, persists the swipe, and returns `{ swiped, isMatch, match }`
