@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import { db } from '../db/sqlite.js';
-import { resetSwipesAndMatches, seedProfiles } from '../db/seed.js';
 
 const router = Router();
 
@@ -196,20 +195,6 @@ router.get('/matches', (_req, res, next) => {
       matches,
       count: matches.length,
     });
-  } catch (err) {
-    next(err);
-  }
-});
-
-/**
- * POST /demo/reset
- * Resets swipes & matches for re-running the demo cleanly.
- */
-router.post('/demo/reset', (_req, res, next) => {
-  try {
-    seedProfiles({ force: false });
-    resetSwipesAndMatches();
-    res.json({ reset: true });
   } catch (err) {
     next(err);
   }

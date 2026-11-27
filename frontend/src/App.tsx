@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { fetchFeed, fetchMatches, postSwipe, resetDemo } from './api/client';
+import { fetchFeed, fetchMatches, postSwipe } from './api/client';
 import BottomNav from './components/BottomNav';
 import DiscoverView from './components/DiscoverView';
 import HomeView from './components/HomeView';
@@ -39,7 +39,7 @@ export default function App() {
       setErrorBanner(
         err instanceof Error
           ? err.message
-          : 'Could not reach Coy API. Check your Neon DATABASE_URL and backend server.'
+          : 'Could not reach Coy API. Check that the Express backend and SQLite database are running.'
       );
     } finally {
       setLoadingFeed(false);
@@ -78,11 +78,6 @@ export default function App() {
       setErrorBanner(err instanceof Error ? err.message : 'Failed to save swipe.');
     }
   }, []);
-
-  const handleResetDemo = useCallback(async () => {
-    await resetDemo();
-    await loadData();
-  }, [loadData]);
 
   const auraBackground =
     swipeAuraRatio > 0.05
@@ -144,7 +139,6 @@ export default function App() {
             segment={discoverSegment}
             onSegmentChange={setDiscoverSegment}
             onSwipe={handleSwipe}
-            onResetDemo={handleResetDemo}
             onSwipeAuraChange={setSwipeAuraRatio}
             onHoldingNetworkChange={setIsHoldingNetwork}
             onExploreOpenChange={setIsExploreOpen}

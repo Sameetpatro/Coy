@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 import coyRoutes from './routes/coyRoutes.js';
 import { ensureSchema } from './db/schema.js';
 import { seedProfiles } from './db/seed.js';
-import { db, DB_PATH } from './db/sqlite.js';
+import { DB_PATH } from './db/sqlite.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
@@ -31,17 +31,7 @@ app.use(
 );
 app.use(express.json());
 
-app.get('/health', (_req, res) => {
-  try {
-    db.prepare('SELECT 1').get();
-    res.json({ ok: true, db: 'sqlite', path: path.basename(DB_PATH) });
-  } catch (err) {
-    res.status(503).json({ ok: false, db: 'disconnected', error: err.message });
-  }
-});
-
 app.use('/', coyRoutes);
-app.use('/api', coyRoutes);
 
 // All-in-one production mode: serve the built React SPA from frontend/dist
 const frontendDistPath = path.resolve(__dirname, '../../frontend/dist');
@@ -50,12 +40,9 @@ if (fs.existsSync(frontendDistPath)) {
 
   app.get('*', (req, res, next) => {
     if (
-      req.path.startsWith('/api') ||
       req.path === '/feed' ||
       req.path === '/swipe' ||
-      req.path === '/matches' ||
-      req.path === '/health' ||
-      req.path.startsWith('/demo')
+      req.path === '/matches'
     ) {
       return next();
     }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Heart, RefreshCw, Sparkles, Users, X } from 'lucide-react';
+import { Heart, Sparkles, Users, X } from 'lucide-react';
 import type { DiscoverSegment, MatchProfile, Profile, SwipeDirection } from '../types';
 import SwipeCard, { type SwipeCardHandle } from './SwipeCard';
 import MatchesView from './MatchesView';
@@ -22,7 +22,6 @@ interface DiscoverViewProps {
   segment: DiscoverSegment;
   onSegmentChange: (segment: DiscoverSegment) => void;
   onSwipe: (profile: Profile, direction: SwipeDirection) => Promise<void>;
-  onResetDemo: () => Promise<void>;
   onSwipeAuraChange: (ratio: number) => void;
   onHoldingNetworkChange: (holding: boolean) => void;
   onExploreOpenChange: (explored: boolean) => void;
@@ -46,7 +45,6 @@ export default function DiscoverView({
   segment,
   onSegmentChange,
   onSwipe,
-  onResetDemo,
   onSwipeAuraChange,
   onHoldingNetworkChange,
   onExploreOpenChange,
@@ -55,7 +53,6 @@ export default function DiscoverView({
   const [isDraggingCard, setIsDraggingCard] = useState(false);
   const [hoveredDropZone, setHoveredDropZone] = useState<SwipeDirection | null>(null);
   const [particles, setParticles] = useState<BurstParticle[]>([]);
-  const [resetting, setResetting] = useState(false);
 
   const [heldProfile, setHeldProfile] = useState<Profile | null>(null);
   const [networkPhase, setNetworkPhase] = useState<'idle' | 'active' | 'dissolving'>('idle');
@@ -219,16 +216,6 @@ export default function DiscoverView({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [exploredProfileId, segment, topProfile, triggerButtonSwipe]);
 
-  const handleReset = async () => {
-    setResetting(true);
-    playGlassTapSound();
-    try {
-      await onResetDemo();
-    } finally {
-      setResetting(false);
-    }
-  };
-
   return (
     <section aria-label="Discover" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
       {/* iOS Glass Segmented Control (slides up off-screen during press-and-hold) */}
@@ -383,8 +370,8 @@ export default function DiscoverView({
                       color: '#505060',
                     }}
                   >
-                    No profiles left in your Discover queue. Check your mutual matches or reset the
-                    demo deck to swipe again.
+                    No profiles left in your Discover queue. Check your mutual matches to see who
+                    liked you back.
                   </p>
 
                   <div
@@ -400,15 +387,6 @@ export default function DiscoverView({
                     >
                       <Users size={16} />
                       <span>View Matches ({matches.length})</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="coy-btn-secondary"
-                      onClick={() => void handleReset()}
-                      disabled={resetting}
-                    >
-                      <RefreshCw size={16} />
-                      <span>{resetting ? 'Resetting...' : 'Reset Demo'}</span>
                     </button>
                   </div>
                 </div>

@@ -9,8 +9,6 @@ export default defineConfig({
       '/feed': 'http://localhost:5050',
       '/swipe': 'http://localhost:5050',
       '/matches': 'http://localhost:5050',
-      '/demo': 'http://localhost:5050',
-      '/health': 'http://localhost:5050',
     },
   },
 });

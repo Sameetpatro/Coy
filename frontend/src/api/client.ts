@@ -39,9 +39,3 @@ export function postSwipe(profileId: number, direction: SwipeDirection): Promise
 export function fetchMatches(): Promise<MatchesResponse> {
   return request<MatchesResponse>('/matches');
 }
-
-export function resetDemo(): Promise<{ reset: boolean }> {
-  return request<{ reset: boolean }>('/demo/reset', {
-    method: 'POST',
-  });
-}
